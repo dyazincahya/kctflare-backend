@@ -15,5 +15,7 @@ defineProps<{ title: string; description?: string }>();
 <style scoped>
 header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
 header > div:first-child { flex: 1 1 280px; min-width: 0; }
+/* Buttons and status labels share the height of the title line. */
+.row { min-height: 32px; }
 p { max-width: 72ch; margin-top: 4px; }
 </style>

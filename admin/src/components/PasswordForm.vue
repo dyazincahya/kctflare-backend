@@ -46,6 +46,6 @@ async function submit() {
       <input id="repeat-password" v-model="repeat" class="input" type="password" autocomplete="new-password" :aria-invalid="submitted && !!repeatError" aria-describedby="repeat-password-note" />
       <p v-if="submitted && repeatError" id="repeat-password-note" class="field-error">{{ repeatError }}</p>
     </div>
-    <button class="btn btn-primary" :disabled="pending">{{ pending ? "Menyimpan..." : "Ganti password" }}</button>
+    <div class="form-actions"><button class="btn btn-primary" :disabled="pending">{{ pending ? "Menyimpan..." : "Ganti password" }}</button></div>
   </form>
 </template>

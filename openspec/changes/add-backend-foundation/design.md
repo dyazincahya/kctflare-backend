@@ -151,13 +151,13 @@ Header keamanan panel, termasuk CSP tanpa `unsafe-inline`, ada di `public/_heade
 
 Warna aksen diganti dengan palet logo KCT:
 
-| Warna | Kontras di putih | Kontras di `#0D1117` | Pemakaian |
-|---|---|---|---|
-| Biru tua `#25508F` | 8,0:1 | 2,4:1 | tautan, tombol utama, dan fokus pada tema terang |
-| Biru muda `#3BBCFA` | 2,2:1 | 8,8:1 | tautan, tombol utama, dan fokus pada tema gelap |
-| Abu `#97959A` | 3,0:1 | 6,4:1 | dekorasi; bukan teks pada tema terang |
+| Warna | Kontras di putih | Pemakaian |
+|---|---|---|
+| Biru tua `#25508F` | 8,0:1 | tautan, tombol utama, dan fokus |
+| Biru muda `#3BBCFA` | 2,2:1 | logo dan garis aksen; bukan teks |
+| Abu `#97959A` | 3,0:1 | dekorasi; bukan teks |
 
-Tombol utama memakai biru KCT, bukan hijau GitHub. Hijau, kuning, dan merah Primer tetap dipakai hanya untuk status. Tema mengikuti preferensi sistem dan dapat diganti pengguna.
+Tombol utama memakai biru KCT, bukan hijau GitHub. Hijau, kuning, dan merah Primer tetap dipakai hanya untuk status. Panel hanya memakai tema terang, sesuai permintaan pemilik pada 31 Desember 2026. Logo di panel dan favicon memakai simbol KCT tanpa teks, dalam SVG persegi berlatar transparan. Semua halaman, termasuk login, memakai latar abu muda dengan permukaan putih, judul 24 px, dan formulir selebar maksimal 640 px.
 
 ## Risks / Trade-offs
 

@@ -60,7 +60,7 @@ async function revoke() {
       </PageHeader>
       <FlashMessage v-if="banAction.error.value && !banning">{{ banAction.error.value }}</FlashMessage>
 
-      <dl class="facts">
+      <dl class="box box-body facts">
         <div><dt>Status</dt><dd><StatusLabel :tone="userStatus[user.status].tone">{{ userStatus[user.status].label }}</StatusLabel></dd></div>
         <div><dt>Login lewat</dt><dd>{{ user.loginMethods.map((method) => loginMethod[method]).join(", ") }}</dd></div>
         <div><dt>Terdaftar</dt><dd>{{ formatDate(user.createdAt) }}</dd></div>
@@ -116,7 +116,6 @@ async function revoke() {
 </template>
 
 <style scoped>
-.sections { gap: 24px; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 16px; }
 .facts dt { color: var(--fgColor-muted); font-size: 12px; }
 </style>

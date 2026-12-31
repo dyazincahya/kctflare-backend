@@ -15,6 +15,6 @@ import AppIcon from "./AppIcon.vue";
 
 <style scoped>
 .region { position: fixed; bottom: 16px; left: 16px; right: 16px; z-index: 10; display: flex; pointer-events: none; }
-.toast { display: flex; align-items: center; gap: 8px; max-width: 480px; padding: 8px 8px 8px 16px; border: 1px solid var(--borderColor-default); border-radius: var(--borderRadius-medium); background: var(--bgColor-default); box-shadow: var(--shadow-floating-small); pointer-events: auto; }
+.toast { display: flex; align-items: center; gap: 8px; max-width: 480px; padding: 8px 8px 8px 16px; border: 1px solid var(--borderColor-default); border-radius: var(--borderRadius-large); background: var(--bgColor-default); box-shadow: var(--shadow-floating-small); pointer-events: auto; }
 .toast > .icon { color: var(--fgColor-success); }
 </style>

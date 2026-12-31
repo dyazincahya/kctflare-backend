@@ -14,7 +14,8 @@ withDefaults(defineProps<{ tone?: "danger" | "attention" | "accent" }>(), { tone
 <style scoped>
 .flash { display: flex; gap: 12px; padding: 12px 16px; border: 1px solid; border-radius: var(--borderRadius-medium); }
 .flash > .icon { margin-top: 2px; }
-.content { min-width: 0; overflow-wrap: anywhere; }
+/* An error keeps its request ID on a line of its own. */
+.content { min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
 .danger { background: var(--bgColor-danger-muted); border-color: var(--borderColor-danger-muted); }
 .danger > .icon { color: var(--fgColor-danger); }
 .attention { background: var(--bgColor-attention-muted); border-color: var(--borderColor-attention-muted); }

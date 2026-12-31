@@ -18,9 +18,8 @@ async function leave() {
 </script>
 
 <template>
-  <AuthLayout title="Ganti password bawaan">
+  <AuthLayout title="Ganti password bawaan" description="Password bawaan diketahui umum. Menu admin terbuka setelah Anda menggantinya.">
     <div class="stack">
-      <p>Password bawaan diketahui umum. Menu admin terbuka setelah Anda menggantinya.</p>
       <PasswordForm @changed="done" />
       <button type="button" class="btn btn-invisible" @click="leave">Keluar</button>
     </div>

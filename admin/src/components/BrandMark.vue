@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import mark from "../assets/kct-mark.png";
+import mark from "../assets/kct-mark.svg";
+
+withDefaults(defineProps<{ size?: number }>(), { size: 32 });
 </script>
 
 <template>
-  <span class="plate"><img :src="mark" alt="" width="85" height="148" /></span>
+  <img :src="mark" alt="" :width="size" :height="size" />
 </template>
 
 <style scoped>
-/* The navy half of the logo disappears on dark surfaces, so the mark always sits on white. */
-.plate { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border: 1px solid var(--borderColor-default); border-radius: var(--borderRadius-medium); background: #fff; }
-img { width: auto; height: 24px; }
+img { display: block; flex: none; }
 </style>

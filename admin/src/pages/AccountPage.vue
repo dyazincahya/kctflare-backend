@@ -72,14 +72,14 @@ function changeAddress() {
   </section>
   <section class="box" aria-labelledby="email-title">
     <div class="box-header"><h2 id="email-title">Email</h2></div>
-    <div class="box-body stack">
+    <div class="box-body form stack">
       <p>{{ session.admin?.emailIsPlaceholder ? "Akun ini belum punya email, jadi reset password lewat email belum bisa dipakai." : `Email saat ini: ${session.admin?.email}` }}</p>
       <FlashMessage v-if="emailAction.error.value">{{ emailAction.error.value }}</FlashMessage>
-      <form v-if="awaiting === null" class="stack narrow" novalidate @submit.prevent="sendCode">
+      <form v-if="awaiting === null" class="stack" novalidate @submit.prevent="sendCode">
         <div class="field"><label for="account-email">Email baru</label><input id="account-email" v-model.trim="email" class="input" type="email" autocomplete="email" :aria-invalid="emailSubmitted && !!emailProblem" aria-describedby="account-email-note" /><p id="account-email-note" :class="emailSubmitted && emailProblem ? 'field-error' : 'field-hint'">{{ (emailSubmitted && emailProblem) || "Kami mengirim kode ke alamat ini untuk memastikan alamatnya benar." }}</p></div>
         <div class="form-actions"><button class="btn btn-primary" :disabled="emailAction.pending.value">{{ emailAction.pending.value ? "Mengirim..." : "Kirim kode" }}</button></div>
       </form>
-      <form v-else class="stack narrow" @submit.prevent="confirmCode">
+      <form v-else class="stack" @submit.prevent="confirmCode">
         <div class="field"><label for="email-code">Kode dari email</label><input id="email-code" v-model.trim="code" class="input" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required aria-describedby="email-code-note" /><p id="email-code-note" class="field-hint">Masukkan 6 angka yang dikirim ke {{ awaiting }}. Kode berlaku 10 menit.</p></div>
         <div class="form-actions"><button class="btn btn-primary" :disabled="emailAction.pending.value">{{ emailAction.pending.value ? "Memeriksa..." : "Ganti email" }}</button><button type="button" class="btn" :disabled="emailAction.pending.value" @click="changeAddress">Pakai alamat lain</button></div>
       </form>
@@ -87,10 +87,6 @@ function changeAddress() {
   </section>
   <section class="box" aria-labelledby="password-title">
     <div class="box-header"><h2 id="password-title">Password</h2></div>
-    <div class="box-body password"><PasswordForm @changed="notify('Password diganti. Sesi Anda di perangkat lain dicabut.')" /></div>
+    <div class="box-body form"><PasswordForm @changed="notify('Password diganti. Sesi Anda di perangkat lain dicabut.')" /></div>
   </section>
 </template>
-
-<style scoped>
-.password, .narrow { max-width: 400px; }
-</style>

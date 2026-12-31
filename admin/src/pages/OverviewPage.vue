@@ -59,8 +59,8 @@ const issues = computed<Issue[]>(() => {
     </DataState>
   </section>
 
-  <section class="stack" aria-labelledby="requests-title">
-    <div class="row">
+  <section class="box" aria-labelledby="requests-title">
+    <div class="box-header">
       <h2 id="requests-title">Berapa banyak request API yang gagal?</h2>
       <div class="spacer">
         <label class="sr-only" for="range">Rentang waktu</label>
@@ -71,34 +71,35 @@ const issues = computed<Issue[]>(() => {
         </select>
       </div>
     </div>
-    <p v-if="overview && !overview.metricsConfigured" class="box box-body">
+    <p v-if="overview && !overview.metricsConfigured" class="box-body">
       Metrik belum terhubung. <RouterLink :to="{ name: 'metrics' }">Isi Account ID dan token baca Cloudflare</RouterLink> untuk menampilkan grafik.
     </p>
     <DataState v-else :loading="metricsLoading || (loading && !overview)" :error="metricsError ?? error" what="metrik API" :empty="!totals.total" @retry="error ? reload() : reloadMetrics()">
       <template #empty><p>Belum ada request pada rentang ini. Grafik terisi setelah aplikasi memanggil API.</p></template>
-      <template v-if="metrics">
+      <div v-if="metrics" class="box-body stack">
         <p class="headline">
           <strong>{{ formatPercent(totals.failed / totals.total) }}</strong>
           <span>gagal: {{ formatNumber(totals.failed) }} dari {{ formatNumber(totals.total) }} request. 95% request selesai dalam {{ formatNumber(metrics.p95LatencyMs) }} ms.</span>
         </p>
         <p class="muted small">Gagal berarti status 400 ke atas, termasuk password salah dan alamat yang tidak ada. Waktu dalam WIB.</p>
         <RequestChart :buckets="metrics.buckets" />
-        <div class="box">
-          <div class="box-header"><h3>Endpoint dengan error terbanyak</h3></div>
-          <p v-if="!metrics.failingEndpoints.length" class="box-body muted">Tidak ada endpoint yang gagal pada rentang ini.</p>
-          <table v-else class="table">
-            <thead><tr><th scope="col">Endpoint</th><th scope="col">Gagal</th><th scope="col">Tingkat error</th></tr></thead>
-            <tbody>
-              <tr v-for="endpoint in metrics.failingEndpoints" :key="endpoint.method + endpoint.route">
-                <td class="lead"><code>{{ endpoint.method }} {{ endpoint.route }}</code></td>
-                <td data-label="Gagal">{{ formatNumber(endpoint.failed) }} dari {{ formatNumber(endpoint.total) }}</td>
-                <td data-label="Tingkat error">{{ formatPercent(endpoint.failed / endpoint.total) }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </template>
+      </div>
     </DataState>
+  </section>
+
+  <section v-if="overview?.metricsConfigured && metrics && totals.total && !metricsLoading && !metricsError" class="box" aria-labelledby="endpoints-title">
+    <div class="box-header"><h2 id="endpoints-title">Endpoint dengan error terbanyak</h2></div>
+    <p v-if="!metrics.failingEndpoints.length" class="box-body muted">Tidak ada endpoint yang gagal pada rentang ini.</p>
+    <table v-else class="table">
+      <thead><tr><th scope="col">Endpoint</th><th scope="col">Gagal</th><th scope="col">Tingkat error</th></tr></thead>
+      <tbody>
+        <tr v-for="endpoint in metrics.failingEndpoints" :key="endpoint.method + endpoint.route">
+          <td class="lead"><code>{{ endpoint.method }} {{ endpoint.route }}</code></td>
+          <td data-label="Gagal">{{ formatNumber(endpoint.failed) }} dari {{ formatNumber(endpoint.total) }}</td>
+          <td data-label="Tingkat error">{{ formatPercent(endpoint.failed / endpoint.total) }}</td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 
   <p v-if="overview" class="muted">

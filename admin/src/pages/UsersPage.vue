@@ -68,7 +68,7 @@ async function create() {
   </form>
 
   <section class="box" aria-label="Daftar pengguna">
-    <div class="box-header"><strong>{{ data ? `${formatNumber(data.total)} pengguna` : "Pengguna" }}</strong></div>
+    <div class="box-header"><h2>{{ data ? `${formatNumber(data.total)} pengguna` : "Pengguna" }}</h2></div>
     <DataState :loading="loading && !data" :error="error" what="pengguna" :empty="!data?.items.length" @retry="reload">
       <template #empty>
         <template v-if="filtered"><p>Tidak ada pengguna yang cocok dengan pencarian ini.</p><button type="button" class="btn" @click="clearFilter">Hapus filter</button></template>
@@ -110,6 +110,6 @@ async function create() {
 </template>
 
 <style scoped>
-.filters { display: grid; grid-template-columns: minmax(0, 1fr) 140px 180px; gap: 12px; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) 140px 180px; gap: 16px; }
 @media (max-width: 767px) { .filters { grid-template-columns: 1fr 1fr; } .search { grid-column: 1 / -1; } }
 </style>

@@ -46,7 +46,7 @@ async function save() {
 <template>
   <PageHeader title="Konfigurasi aplikasi" description="Dibaca aplikasi mobile setiap kali dibuka." />
   <DataState :loading="loading" :error="error" what="konfigurasi aplikasi" @retry="reload">
-    <form class="stack" novalidate @submit.prevent="save">
+    <form class="stack sections" novalidate @submit.prevent="save">
       <FlashMessage v-if="saveError">{{ saveError }}</FlashMessage>
       <FlashMessage v-if="data?.maintenance.enabled" tone="attention">Maintenance mode sedang aktif. Aplikasi mobile tidak bisa dipakai.</FlashMessage>
       <fieldset v-for="item in platforms" :key="item.key" class="box">

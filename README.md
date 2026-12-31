@@ -49,6 +49,16 @@ API dasar untuk aplikasi mobile publik, lengkap dengan panel admin. Semuanya ber
 
 4. Buka `https://<alamat-worker>/api/v1/health`. Jawabannya harus `{"status":"ok"}`.
 
+### Jika muncul "Layanan belum siap digunakan"
+
+Biasanya `APP_SECRET` kosong, kurang dari 32 karakter, atau masih berisi nilai contoh. Buka Worker di dashboard Cloudflare, lalu **Settings > Variables and Secrets**, dan isi `APP_SECRET` bertipe **Secret** dengan nilai acak. Atau lewat terminal:
+
+```bash
+npx wrangler secret put APP_SECRET --name <nama-worker>
+```
+
+Perubahan berlaku tanpa deploy ulang. Jika hanya `/api/v1/health` yang gagal, migrasi database mungkin belum berjalan. Log Worker mencatat penyebab pastinya.
+
 ### Lokasi database
 
 Database dibuat di Asia Pasifik, sedekat mungkin menurut Cloudflare. Lokasi hanya bisa dipilih saat database dibuat. Untuk wilayah lain, isi `D1_LOCATION` sebelum deploy pertama dengan `weur`, `eeur`, `apac`, `oc`, `wnam`, atau `enam`.

@@ -6,7 +6,8 @@
 
 body {
   margin: 0;
-  background: var(--bgColor-default);
+  /* Grey page, white surfaces: the sign-in card, the top bar and every box. */
+  background: var(--bgColor-muted);
   color: var(--fgColor-default);
   font: var(--text-body-shorthand-medium);
   -webkit-text-size-adjust: 100%;
@@ -18,7 +19,7 @@ h1, h2, h3, p, ul, dl, dd, fieldset {
 }
 ul { list-style: none; }
 fieldset { border: 0; min-width: 0; }
-h1 { font: var(--text-title-shorthand-medium); }
+h1 { font-size: 24px; font-weight: 600; line-height: 32px; letter-spacing: -0.01em; }
 h2 { font: var(--text-title-shorthand-small); }
 h3 { font-size: 14px; font-weight: 600; }
 a { color: var(--fgColor-link); text-decoration: none; }
@@ -48,6 +49,7 @@ button, a[href], select, summary, label[for], input[type="checkbox"] { cursor: p
 .break { overflow-wrap: anywhere; }
 .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .stack { display: grid; gap: 16px; }
+.stack.sections { gap: 24px; }
 .spacer { margin-left: auto; }
 
 /* Buttons */
@@ -100,6 +102,9 @@ button, a[href], select, summary, label[for], input[type="checkbox"] { cursor: p
 }
 .input::placeholder { color: var(--fgColor-muted); opacity: 1; }
 .input[aria-invalid="true"] { border-color: var(--borderColor-danger-emphasis); }
+/* Selects and date fields carry their own inner spacing. */
+select.input { padding-left: 8px; }
+.input[type="date"] { padding-block: 0; }
 textarea.input { min-height: 80px; resize: vertical; }
 .field-hint { color: var(--fgColor-muted); font-size: 12px; }
 .field-error { color: var(--fgColor-danger); font-size: 12px; font-weight: 500; }
@@ -110,18 +115,19 @@ textarea.input { min-height: 80px; resize: vertical; }
 .checkbox label { font-weight: 600; }
 
 /* Box: the bordered container every list and form sits in */
-.box { border: 1px solid var(--borderColor-default); border-radius: var(--borderRadius-medium); background: var(--bgColor-default); }
+.box { overflow: clip; border: 1px solid var(--borderColor-default); border-radius: var(--borderRadius-large); background: var(--bgColor-default); }
 .box-header {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 12px 16px;
+  min-height: 56px;
+  padding: 8px 16px;
   border-bottom: 1px solid var(--borderColor-default);
-  border-radius: var(--borderRadius-medium) var(--borderRadius-medium) 0 0;
-  background: var(--bgColor-muted);
 }
 .box-body { padding: 16px; }
+/* One readable width for every form in a box. */
+form.box-body, form > .box-body, fieldset > .box-body, .box-body.form { max-width: 640px; }
 .box-row { padding: 12px 16px; }
 .box-row + .box-row { border-top: 1px solid var(--borderColor-muted); }
 

@@ -18,15 +18,14 @@ const paths = {
   riwayat: "/admin/email/riwayat", aplikasi: "/admin/aplikasi", audit: "/admin/audit-log", metrik: "/admin/metrik", akun: "/admin/akun",
 };
 
-async function signIn(page: Page, theme = "light") {
-  await page.addInitScript(([password, colorTheme]) => {
-    localStorage.setItem("kct-admin-theme", colorTheme!);
+async function signIn(page: Page) {
+  await page.addInitScript((password) => {
     if (sessionStorage.getItem("kct-admin-sample")) return;
     sessionStorage.setItem("kct-admin-sample", JSON.stringify({
       signedIn: true,
       admin: { id: "u1", name: "Admin", username: "admin", email: "admin@kctflare.invalid", emailIsPlaceholder: true, mustChangePassword: false, password },
     }));
-  }, [PASSWORD, theme]);
+  }, PASSWORD);
 }
 async function ready(page: Page) {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -267,36 +266,31 @@ for (const [name, path] of Object.entries(paths)) {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 
-  for (const theme of ["light", "dark"]) {
-    test(`${name}: accessible in ${theme}, no overflow on phones`, async ({ page }) => {
-      await signIn(page, theme);
-      await page.goto(path);
-      await ready(page);
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target).join(" | ")}`)).toEqual([]);
-      if (process.env.SCREENSHOTS) await page.screenshot({ path: `${process.env.SCREENSHOTS}/${name}-${theme}.png`, fullPage: true });
-      for (const width of [320, 375, 768]) {
-        await page.setViewportSize({ width, height: 740 });
-        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `overflow at ${width}px`).toBeLessThanOrEqual(0);
-        if (process.env.SCREENSHOTS && width === 375) await page.screenshot({ path: `${process.env.SCREENSHOTS}/${name}-${theme}-phone.png`, fullPage: true });
-      }
-    });
-  }
-}
-
-for (const theme of ["light", "dark"]) {
-  test(`login and dialog are accessible in ${theme}`, async ({ page }) => {
-    await page.addInitScript((value) => localStorage.setItem("kct-admin-theme", value), theme);
-    await page.goto("/admin/login");
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    expect((await new AxeBuilder({ page }).analyze()).violations.map(({ id }) => id)).toEqual([]);
-    if (process.env.SCREENSHOTS) await page.screenshot({ path: `${process.env.SCREENSHOTS}/login-${theme}.png` });
-    await signIn(page, theme);
-    await page.goto("/admin/email");
-    await page.getByRole("button", { name: "Tambah provider" }).click();
-    await page.getByLabel("Jenis").selectOption("smtp");
-    await page.getByRole("button", { name: "Simpan provider" }).click();
-    expect((await new AxeBuilder({ page }).analyze()).violations.map(({ id }) => id)).toEqual([]);
-    if (process.env.SCREENSHOTS) await page.screenshot({ path: `${process.env.SCREENSHOTS}/dialog-${theme}.png` });
+  test(`${name}: accessible, no overflow on phones`, async ({ page }) => {
+    await signIn(page);
+    await page.goto(path);
+    await ready(page);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target).join(" | ")}`)).toEqual([]);
+    if (process.env.SCREENSHOTS) await page.screenshot({ path: `${process.env.SCREENSHOTS}/${name}.png`, fullPage: true });
+    for (const width of [320, 375, 768]) {
+      await page.setViewportSize({ width, height: 740 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `overflow at ${width}px`).toBeLessThanOrEqual(0);
+      if (process.env.SCREENSHOTS && width === 375) await page.screenshot({ path: `${process.env.SCREENSHOTS}/${name}-phone.png`, fullPage: true });
+    }
   });
 }
+
+test("login and dialog are accessible", async ({ page }) => {
+  await page.goto("/admin/login");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations.map(({ id }) => id)).toEqual([]);
+  if (process.env.SCREENSHOTS) await page.screenshot({ path: `${process.env.SCREENSHOTS}/login.png` });
+  await signIn(page);
+  await page.goto("/admin/email");
+  await page.getByRole("button", { name: "Tambah provider" }).click();
+  await page.getByLabel("Jenis").selectOption("smtp");
+  await page.getByRole("button", { name: "Simpan provider" }).click();
+  expect((await new AxeBuilder({ page }).analyze()).violations.map(({ id }) => id)).toEqual([]);
+  if (process.env.SCREENSHOTS) await page.screenshot({ path: `${process.env.SCREENSHOTS}/dialog.png` });
+});

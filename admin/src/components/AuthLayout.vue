@@ -1,26 +1,42 @@
 <script setup lang="ts">
-import logo from "../assets/kct-logo.png";
+import BrandMark from "./BrandMark.vue";
 import SampleDataNotice from "./SampleDataNotice.vue";
-import ThemeSelect from "./ThemeSelect.vue";
 
-defineProps<{ title: string }>();
+defineProps<{ title: string; description: string }>();
 </script>
 
 <template>
-  <SampleDataNotice />
-  <main>
-    <div class="logo"><img :src="logo" alt="Kreasindo Cipta Teknologi" width="400" height="166" fetchpriority="high" /></div>
-    <h1>{{ title }}</h1>
-    <div class="panel"><slot /></div>
-    <ThemeSelect />
-  </main>
+  <div class="page">
+    <SampleDataNotice />
+    <main>
+      <div class="card">
+        <BrandMark :size="56" fetchpriority="high" />
+        <header>
+          <h1>{{ title }}</h1>
+          <p class="muted">{{ description }}</p>
+        </header>
+        <slot />
+      </div>
+    </main>
+  </div>
 </template>
 
 <style scoped>
-main { display: grid; justify-items: center; gap: 16px; width: min(340px, calc(100vw - 32px)); margin: 0 auto; padding: 48px 0; }
-/* White plate keeps the navy and grey of the logo legible in the dark theme. */
-.logo { padding: 12px 16px; border-radius: var(--borderRadius-medium); background: #fff; }
-.logo img { display: block; width: 180px; height: auto; }
-h1 { font-weight: 400; text-align: center; }
-.panel { width: 100%; padding: 16px; border: 1px solid var(--borderColor-default); border-radius: var(--borderRadius-medium); background: var(--bgColor-muted); }
+.page { display: grid; grid-template-rows: auto 1fr; min-height: 100dvh; }
+/* The lower padding is larger, so the card sits slightly above the middle. */
+main { grid-row: 2; display: grid; place-items: center; padding: 32px 16px 80px; }
+/* The only raised surface on the page. */
+.card { display: grid; gap: 24px; width: min(400px, 100%); padding: 40px; border: 1px solid var(--borderColor-default); border-radius: var(--borderRadius-large); background: var(--bgColor-default); box-shadow: var(--shadow-resting-medium); }
+/* The square mark has empty space beside it; this lines its edge up with the text. */
+.card > img { margin-left: -12px; }
+header { display: grid; gap: 4px; }
+.card :deep(.stack) { gap: 20px; }
+.card :deep(.field) { gap: 6px; }
+.card :deep(.form-actions .btn) { flex: 1; }
+.card :deep(.input), .card :deep(.btn) { min-height: 40px; }
+@media (pointer: coarse) { .card :deep(.input), .card :deep(.btn) { min-height: 44px; } }
+@media (max-width: 480px) {
+  main { place-items: start center; padding: 16px 16px 32px; }
+  .card { padding: 24px; }
+}
 </style>

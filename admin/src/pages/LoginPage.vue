@@ -21,7 +21,7 @@ const submit = () => run(async () => {
 </script>
 
 <template>
-  <AuthLayout title="Masuk ke KCT Admin">
+  <AuthLayout title="KCT Admin" description="Masuk untuk mengelola layanan API.">
     <form class="stack" @submit.prevent="submit">
       <FlashMessage v-if="error || session.error">{{ error ?? session.error }}</FlashMessage>
       <div class="field">

@@ -8,7 +8,6 @@ import AppNav from "./AppNav.vue";
 import BrandMark from "./BrandMark.vue";
 import FlashMessage from "./FlashMessage.vue";
 import SampleDataNotice from "./SampleDataNotice.vue";
-import ThemeSelect from "./ThemeSelect.vue";
 
 // Admins promoted from ordinary users have no username.
 const name = computed(() => session.admin?.username || session.admin?.email);
@@ -30,7 +29,6 @@ const leave = () => run(async () => {
     <button type="button" class="btn btn-icon menu" aria-label="Buka menu" aria-haspopup="dialog" @click="drawer?.showModal()"><AppIcon name="menu" /></button>
     <RouterLink class="brand" :to="{ name: 'overview' }"><BrandMark /><span>KCT Admin</span></RouterLink>
     <div class="row spacer tools">
-      <ThemeSelect />
       <RouterLink class="btn btn-invisible account" :to="{ name: 'account' }">{{ name }}</RouterLink>
       <button type="button" class="btn" :disabled="pending" @click="leave"><AppIcon name="signOut" /><span class="wide">Keluar</span><span class="sr-only narrow">Keluar</span></button>
     </div>
@@ -59,7 +57,7 @@ const leave = () => run(async () => {
 <style scoped>
 .skip { position: absolute; left: 8px; top: -80px; z-index: 20; }
 .skip:focus { top: 8px; }
-.top { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 24px; background: var(--bgColor-inset); border-bottom: 1px solid var(--borderColor-default); }
+.top { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 24px; background: var(--bgColor-default); border-bottom: 1px solid var(--borderColor-default); }
 .brand { display: flex; align-items: center; gap: 8px; color: var(--fgColor-default); font-weight: 600; white-space: nowrap; }
 .brand:hover { text-decoration: none; }
 .tools { flex-wrap: nowrap; min-width: 0; }

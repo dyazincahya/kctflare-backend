@@ -80,7 +80,7 @@ Panel memakai API asli di semua build selain `--mode sample`, yang menampilkan d
 
 Bagian lokal 10.1 dan 10.3 sudah dibuat (31 Desember 2026): script deploy diuji terhadap API Cloudflare tiruan, dan langkah pengembangan di README dijalankan pada salinan bersih. Keduanya tetap terbuka sampai diverifikasi pada akun Cloudflare percobaan. Isian untuk 10.5 ada di `docs/release-checklist.md`.
 
-Semua perintah CI (10.2) lulus di komputer lokal dan di container Linux; workflow-nya sendiri belum pernah berjalan di GitHub karena repositorinya belum ada.
+CI (10.2) lulus di GitHub pada 31 Desember 2026, pada commit pertama. Tombol deploy (10.4) sudah terpasang di README, tetapi instalasi lewat tombol belum dicoba.
 
 - [ ] 10.1 Lengkapi konfigurasi Wrangler, script deploy, `.dev.vars.example`, dan deskripsi secret; verifikasi deploy pertama dan ulang pada akun percobaan
 - [x] 10.2 Tambahkan CI untuk typecheck, lint, test, build, dan secret scanning; verifikasi semua pemeriksaan lulus

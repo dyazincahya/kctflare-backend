@@ -13,7 +13,7 @@ function leaveWhenSignedOut(error: unknown) {
 
 const describe = (error: unknown) => {
   if (!(error instanceof ApiError)) return "Terjadi kesalahan yang tidak terduga.";
-  return error.requestId ? `${error.message} (ID: ${error.requestId})` : error.message;
+  return error.requestId ? `${error.message}\nID: ${error.requestId}` : error.message;
 };
 
 /** Loads data for a view. A newer load wins over an older one that finishes late. */
