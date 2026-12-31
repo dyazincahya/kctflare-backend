@@ -1,0 +1,155 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bgColor-default);
+  color: var(--fgColor-default);
+  font: var(--text-body-shorthand-medium);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, p, ul, dl, dd, fieldset {
+  margin: 0;
+  padding: 0;
+}
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h1 { font: var(--text-title-shorthand-medium); }
+h2 { font: var(--text-title-shorthand-small); }
+h3 { font-size: 14px; font-weight: 600; }
+a { color: var(--fgColor-link); text-decoration: none; }
+a:hover, p a, .content a { text-decoration: underline; }
+.btn { text-decoration: none; }
+code { font: var(--text-codeInline-shorthand); overflow-wrap: anywhere; }
+img { max-width: 100%; }
+
+button, a[href], select, summary, label[for], input[type="checkbox"] { cursor: pointer; }
+:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+
+:focus-visible {
+  outline: 2px solid var(--focus-outline-color);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.muted { color: var(--fgColor-muted); }
+.small { font-size: 12px; }
+.break { overflow-wrap: anywhere; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.stack { display: grid; gap: 16px; }
+.spacer { margin-left: auto; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--button-default-borderColor-rest);
+  border-radius: var(--borderRadius-medium);
+  background: var(--button-default-bgColor-rest);
+  color: var(--button-default-fgColor-rest);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--button-default-bgColor-hover); text-decoration: none; }
+.btn:active { background: var(--button-default-bgColor-active); }
+.btn:disabled { background: var(--button-default-bgColor-disabled); color: var(--fgColor-disabled); }
+.btn-primary {
+  border-color: transparent;
+  background: var(--button-primary-bgColor-rest);
+  color: var(--button-primary-fgColor-rest);
+}
+.btn-primary:hover { background: var(--button-primary-bgColor-hover); }
+.btn-primary:active { background: var(--button-primary-bgColor-active); }
+.btn-primary:disabled { background: var(--button-primary-bgColor-disabled); color: var(--button-primary-fgColor-disabled); }
+.btn-danger { color: var(--button-danger-fgColor-rest); }
+.btn-danger:hover { background: var(--button-danger-bgColor-hover); color: var(--button-danger-fgColor-hover); }
+.btn-danger:active { background: var(--button-danger-bgColor-active); color: var(--button-danger-fgColor-active); }
+.btn-invisible { border-color: transparent; background: transparent; }
+.btn-invisible:hover { background: var(--control-transparent-bgColor-hover); }
+.btn-invisible:active { background: var(--control-transparent-bgColor-active); }
+.btn-icon { width: 32px; padding: 0; }
+
+/* Forms */
+.field { display: grid; gap: 4px; align-content: start; }
+.field > label { font-weight: 600; }
+.input {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--control-borderColor-emphasis);
+  border-radius: var(--borderRadius-medium);
+  background: var(--bgColor-default);
+  color: var(--fgColor-default);
+  font: inherit;
+}
+.input::placeholder { color: var(--fgColor-muted); opacity: 1; }
+.input[aria-invalid="true"] { border-color: var(--borderColor-danger-emphasis); }
+textarea.input { min-height: 80px; resize: vertical; }
+.field-hint { color: var(--fgColor-muted); font-size: 12px; }
+.field-error { color: var(--fgColor-danger); font-size: 12px; font-weight: 500; }
+.form-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.form-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.checkbox { display: flex; gap: 8px; align-items: flex-start; }
+.checkbox input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--bgColor-accent-emphasis); flex: none; }
+.checkbox label { font-weight: 600; }
+
+/* Box: the bordered container every list and form sits in */
+.box { border: 1px solid var(--borderColor-default); border-radius: var(--borderRadius-medium); background: var(--bgColor-default); }
+.box-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borderColor-default);
+  border-radius: var(--borderRadius-medium) var(--borderRadius-medium) 0 0;
+  background: var(--bgColor-muted);
+}
+.box-body { padding: 16px; }
+.box-row { padding: 12px 16px; }
+.box-row + .box-row { border-top: 1px solid var(--borderColor-muted); }
+
+/* Tables become labelled stacks on narrow screens, so no column is ever cut off. */
+.table { width: 100%; border-collapse: collapse; }
+.table th { padding: 8px 16px; text-align: left; font-size: 12px; font-weight: 600; color: var(--fgColor-muted); border-bottom: 1px solid var(--borderColor-default); }
+.table td { padding: 10px 16px; vertical-align: top; border-top: 1px solid var(--borderColor-muted); overflow-wrap: anywhere; }
+.table tbody tr:first-child td { border-top: 0; }
+.table tbody tr:hover { background: var(--bgColor-muted); }
+.table .actions { text-align: right; white-space: nowrap; }
+
+@media (max-width: 767px) {
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table, .table tbody, .table tr, .table td { display: block; }
+  .table tr { padding: 12px 16px; border-top: 1px solid var(--borderColor-muted); }
+  .table tbody tr:first-child { border-top: 0; }
+  .table td { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; padding: 3px 0; border: 0; }
+  .table td::before { content: attr(data-label); color: var(--fgColor-muted); font-size: 12px; line-height: 20px; }
+  .table td.lead, .table td.actions { display: block; text-align: left; white-space: normal; }
+  .table td.lead::before, .table td.actions::before { content: none; }
+}
+
+@media (pointer: coarse) {
+  .btn, .input { min-height: 44px; }
+  .btn-icon { width: 44px; }
+  .input { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,2 @@
+# Buat nilai acak, misalnya: openssl rand -base64 48
+APP_SECRET=ganti-dengan-nilai-acak-minimal-32-karakter

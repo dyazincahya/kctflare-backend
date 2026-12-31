@@ -1,0 +1,44 @@
+/* KCT accents over Primer. Light blue fails contrast on white, dark blue fails on black, so each theme uses one. */
+:root[data-color-mode] {
+  --kct-navy: #25508f;
+  --kct-sky: #3bbcfa;
+
+  --fgColor-accent: var(--kct-navy);
+  --bgColor-accent-emphasis: var(--kct-navy);
+  --bgColor-accent-muted: #e6f5fe;
+  --borderColor-accent-emphasis: var(--kct-navy);
+  --borderColor-accent-muted: #3bbcfa80;
+  --button-primary-bgColor-rest: var(--kct-navy);
+  --button-primary-bgColor-hover: #1f457c;
+  --button-primary-bgColor-active: #1a3a69;
+  --button-primary-bgColor-disabled: #a8b9d2;
+  --button-primary-fgColor-rest: #ffffff;
+}
+
+:root[data-color-mode="dark"] {
+  --fgColor-accent: var(--kct-sky);
+  --bgColor-accent-emphasis: var(--kct-sky);
+  --bgColor-accent-muted: #3bbcfa1f;
+  --borderColor-accent-emphasis: var(--kct-sky);
+  --borderColor-accent-muted: #3bbcfa66;
+  --button-primary-bgColor-rest: var(--kct-sky);
+  --button-primary-bgColor-hover: #62cafb;
+  --button-primary-bgColor-active: #8ad8fc;
+  --button-primary-bgColor-disabled: #1d5876;
+  --button-primary-fgColor-rest: #0d1117;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-color-mode="auto"] {
+    --fgColor-accent: var(--kct-sky);
+    --bgColor-accent-emphasis: var(--kct-sky);
+    --bgColor-accent-muted: #3bbcfa1f;
+    --borderColor-accent-emphasis: var(--kct-sky);
+    --borderColor-accent-muted: #3bbcfa66;
+    --button-primary-bgColor-rest: var(--kct-sky);
+    --button-primary-bgColor-hover: #62cafb;
+    --button-primary-bgColor-active: #8ad8fc;
+    --button-primary-bgColor-disabled: #1d5876;
+    --button-primary-fgColor-rest: #0d1117;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kctflare-backend",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "kctflare-db", "migrations_dir": "migrations","database_id": "4bbd17a1-4cd8-4cc2-a19c-cb8d493fbb59" }],
+  "queues": {
+    "producers": [
+      { "binding": "EMAIL_QUEUE", "queue": "kctflare-email" },
+      // Never written to directly. Wrangler only creates queues that have a producer.
+      { "binding": "EMAIL_DLQ", "queue": "kctflare-email-dlq" }
+    ],
+    "consumers": [
+      // Small batches: each task may hold a connection to a mail server.
+      { "queue": "kctflare-email", "max_batch_size": 5, "max_batch_timeout": 0, "max_retries": 10, "dead_letter_queue": "kctflare-email-dlq" },
+      // The code recognises this queue by its "-dlq" ending.
+      { "queue": "kctflare-email-dlq", "max_batch_size": 10, "max_batch_timeout": 5 }
+    ]
+  },
+  // One data point per API request. The code uses this dataset name in its SQL.
+  "analytics_engine_datasets": [{ "binding": "METRICS", "dataset": "kctflare_api" }],
+  // 02:00 in Jakarta.
+  "triggers": { "crons": ["0 19 * * *"] },
+  "secrets": { "required": ["APP_SECRET"] },
+  // Generous on purpose: mobile carriers put many people behind one address.
+  "ratelimits": [{ "name": "API_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 300, "period": 60 } }],
+  "observability": { "enabled": true }
+}
